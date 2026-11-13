@@ -4,7 +4,7 @@ Technical documentation for our library. For a project overview, feature list an
 
 ## Page index
 
-**Getting started:** [Getting Started](Getting-Started) · [Usage Guide](Usage-Guide)
+**API reference:** [API Reference](API-Reference)
 
 **Benchmarking:** [Benchmarking Guide](Benchmarking-Guide) · [Benchmark Results](Benchmark-Results)
 
