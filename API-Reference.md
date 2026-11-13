@@ -74,5 +74,5 @@ Pixel position: `data[(y * width + x) * channels_per_pixel]`.
 ## Notes
 
 - Transformations replace the image's buffer. Do not keep pointers to the old `data`.
-- Calls on **different** `Image` objects can run in parallel. Calls on the same object cannot (see [Concurrency and Thread Safety](Concurrency-and-Thread-Safety)).
+- Calls on **different** `Image` objects can run in parallel. Calls on the same object cannot.
 - `image.h` also declares `static` helper functions. They are internal and not part of the API.
