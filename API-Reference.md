@@ -47,7 +47,29 @@ Pixel position: `data[(y * width + x) * channels_per_pixel]`.
 ### `bmp_read`
 - Accepts **24-bit, uncompressed** BMP files only. The result is always `IMAGE_RGB`.
 - Prints header information to the console.
-- Initialize the `Image` first (`Image image = {0};`). The function does not free an existing buffer.
+
+#### Memory allocation
+
+`bmp_read` reserves the pixel buffer with `malloc`, based on the image size read from the file header:
+
+```c
+size_t pixel_size = width * height * 3;   // 3 bytes per pixel (R, G, B)
+unsigned char* data = malloc(pixel_size);
+```
+
+| Step | |
+|---|---|
+| 1 | The size is calculated: width × height × 3 bytes. Row padding from the BMP file is **not** stored in memory. |
+| 2 | `malloc` reserves that many bytes. The memory is **not** cleared, so it is filled completely while reading. |
+| 3 | If `malloc` returns `NULL`, the function prints `Cannot allocate image`, closes the file and returns `0`. |
+| 4 | If reading fails later (for example `Unexpected end of BMP`), the buffer is freed before returning `0`. |
+| 5 | Only when everything succeeds is the buffer assigned to `image->data`. |
+
+**What this basically means:**
+- On failure, the `Image` is left untouched and nothing needs to be freed.
+- On success, you own the buffer and must release it with `image_free`.
+- The function does not free an existing `image->data`. Call `image_free` first if you reuse an `Image`, or the old buffer leaks.
+- Very large images may fail to load if memory is insufficient.
 
 ### `bmp_write`
 - `IMAGE_RGB` is saved as a 24-bit BMP.
