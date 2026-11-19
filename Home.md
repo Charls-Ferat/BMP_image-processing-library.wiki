@@ -4,9 +4,13 @@ Technical documentation for our library. For a project overview, feature list an
 
 ## Page index
 
-**API reference:** [API Reference](API-Reference)
+**Getting started:** Getting Started *(up next)*
+
+**Library:** [Library](Library) · [Gallery](Gallery)
 
 **Benchmarking:** [Benchmarking Guide](Benchmarking-Guide) · [Benchmark Results](Benchmark-Results)
+
+**Project:** Contributing *(up next)* · Notes *(up next)*
 
 ## Conventions used in this Wiki
 
