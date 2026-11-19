@@ -1,13 +1,11 @@
-# API Reference
-
-The public interface of the library, defined in `include/image.h` and implemented in `src/image.c`.
+How the library works and what each function does. Defined in `include/image.h` and implemented in `src/image.c`.
 
 ## Overview
 
 The library loads a BMP file into memory, transforms it and saves it back.
 
 ```
-bmp_read → image_flip_* / image_blur → bmp_write → image_free
+bmp_read → image_flip_* / image_blur / image_der* → bmp_write → image_free
 ```
 
 All functions return **`1` on success and `0` on failure**.
@@ -42,11 +40,14 @@ Pixel position: `data[(y * width + x) * channels_per_pixel]`.
 | `int image_flip_horizontal(Image* image, ImageFormat format)` | Mirrors left to right |
 | `int image_flip_vertical(Image* image, ImageFormat format)` | Mirrors top to bottom |
 | `int image_blur(Image* image, ImageFormat format, int kernel_size)` | Applies a box blur |
+| `int image_derX(Image* image, ImageFormat format)` | Horizontal difference (edges along X) |
+| `int image_derY(Image* image, ImageFormat format)` | Vertical difference (edges along Y) |
 | `int image_free(Image* image)` | Releases the pixel buffer |
 
 ### `bmp_read`
 - Accepts **24-bit, uncompressed** BMP files only. The result is always `IMAGE_RGB`.
 - Prints header information to the console.
+- Reads the file one row at a time. A missing padding at the end of the last row is tolerated.
 
 #### Memory allocation
 
@@ -74,6 +75,8 @@ unsigned char* data = malloc(pixel_size);
 ### `bmp_write`
 - `IMAGE_RGB` is saved as a 24-bit BMP.
 - `IMAGE_GRAYSCALE` is saved as an 8-bit BMP with a grayscale palette.
+- Writes one row at a time, adding the padding BMP requires.
+- Returns `0` if the file would be larger than 2 GB.
 
 ### `image_flip_horizontal` and `image_flip_vertical`
 - The `format` argument is the **output** format. Pass the image's current format to keep it, or the other one to convert.
@@ -88,6 +91,12 @@ unsigned char* data = malloc(pixel_size);
 - The window is `2 × (kernel_size / 2) + 1` pixels wide, so an even size behaves like the next odd one (4 acts like 5).
 - Edge pixels are averaged using only the pixels inside the image.
 - Applied as two passes, horizontal then vertical. `format` works as in the flips.
+
+### `image_derX` and `image_derY`
+- Each pixel becomes the **absolute difference** with its neighbor: the pixel to the left for `derX`, the pixel above for `derY`. Flat areas turn dark and sharp changes turn bright.
+- The first column (`derX`) or the top row (`derY`) has no neighbor and becomes `0`.
+- For RGB, the difference is computed per color channel. If you ask for grayscale output, the result is converted afterwards.
+- `format` works as in the flips.
 
 ### `image_free`
 - Frees `data` and sets it to `NULL`. Returns `0` if `image` is `NULL`.
