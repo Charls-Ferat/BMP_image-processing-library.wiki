@@ -29,4 +29,6 @@ The original image and the result of each transformation. For how each one works
 
 ## Blur
 
-Coming soon.
+| RGB | Grayscale |
+|---|---|
+| <img width="400" alt="Test1_BlurRGB" src="https://github.com/user-attachments/assets/ea0e1fcf-47bc-4cbb-bd88-1a1e44d842aa" /> | <img width="400" alt="Test1_BlurGray" src="https://github.com/user-attachments/assets/638efd86-6369-41f6-84ea-b169bc889bca" /> |
