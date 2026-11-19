@@ -6,9 +6,8 @@ Dated, machine-specific measurements of the benchmark program. For how it works 
 |---|---|
 | Program | `tests/bench_mark.c` |
 | Parallelization model | OpenMP parallel loop: the 10 images are split across **5 threads** |
-| Workload | 10 images × 8 transformations = 80 output files |
-| Transformations | Horizontal flip · Vertical flip · Derivative X · Derivative Y (each to grayscale and to RGB) |
-| Not included | `image_blur` (this benchmark does not exercise it) |
+| Workload | 10 images × 10 transformations = 100 output files |
+| Transformations | Horizontal flip · Vertical flip · Derivative X · Derivative Y · Blur (kernel:9) >> (each to grayscale and to RGB) |
 | Build command | `gcc -O2 -fopenmp src/image.c tests/bench_mark.c -o build/image_processor` |
 | Measurement | `benchmark.py`, whole-process time (1 warm-up run + 10 timed runs) |
 | Date | 2026-11-19 |
@@ -25,34 +24,33 @@ Each thread loads one image and applies the 8 transformations to it, each on its
 | Threads used | 5 | 5 | 5 |
 
 ## Results
-<img width="751" height="452" alt="image" src="https://github.com/user-attachments/assets/e1360b65-45c8-4ede-9543-581da1769814" />
+<img width="751" height="452" alt="image" src="https://github.com/user-attachments/assets/5b332425-5c2b-4f6b-b0e6-3ab74f670e56" />
 
 *Figure 1. Mean execution time in seconds per machine.*
 
 | Machine | Mean (s) | Min (s) | Max (s) | Std. dev. (s) |
 |---|---|---|---|---|
-| A: macOS, Apple Silicon | **1.939** | 1.419 | 3.091 | 0.513 |
-| B: Windows, AMD | 5.203 | 3.145 | 7.023 | 1.453 |
-| C: Windows, Intel | 4.956 | 4.251 | 5.659 | 0.531 |
+| A: macOS, Apple M2 | **4.002** | 3.908 | 4.098 | 0.060 |
+| B: Windows, AMD Ryzen 7 | 8.191 | 6.773 | 10.046 | 1.080 |
+| C: Windows, Intel Core i5 | 10.426 | 9.232 | 12.065 | 0.904 |
 
 ### Individual runs (seconds)
 
 | Run | A | B | C |
 |---|---|---|---|
-| 1 | 2.093 | 3.639 | 5.659 |
-| 2 | 2.200 | 7.018 | 5.576 |
-| 3 | 2.286 | 6.139 | 5.111 |
-| 4 | 1.856 | 3.357 | 4.720 |
-| 5 | 1.599 | 5.399 | 4.263 |
-| 6 | 3.091 | 7.023 | 5.115 |
-| 7 | 1.901 | 3.145 | 4.251 |
-| 8 | 1.419 | 6.249 | 5.008 |
-| 9 | 1.506 | 5.375 | 4.396 |
-| 10 | 1.438 | 4.687 | 5.462 |
+| 1 | 3.977 | 7.748 | 10.512 |
+| 2 | 4.098 | 9.526 | 10.191 |
+| 3 | 3.998 | 6.788 | 9.232 |
+| 4 | 3.988 | 7.605 | 10.370 |
+| 5 | 3.925 | 7.737 | 9.983 |
+| 6 | 4.054 | 6.773 | 12.065 |
+| 7 | 4.027 | 8.314 | 9.416 |
+| 8 | 3.908 | 8.829 | 11.789 |
+| 9 | 4.067 | 10.046 | 10.553 |
+| 10 | 3.975 | 8.544 | 10.146 |
 
 ## Limitations of this comparison
 
-- The workload covers **flips & derivatives only**, so these numbers say nothing about `image_blur`.
 - The task includes file I/O, so storage speed can influence the result as much as CPU speed.
 - The machines differ in several ways at once (CPU, storage, OS, compiler, Python version), so the differences cannot be attributed to a single factor.
 - Output files are overwritten on every run, so disk caching may affect repeated runs.
