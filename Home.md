@@ -8,7 +8,7 @@ Technical documentation for our library. For a project overview, feature list an
 
 **Library:** [Library](Library) · [Gallery](Gallery)
 
-**Benchmarking:** [Benchmarking Guide](Benchmarking-Guide) · [Benchmark Results](Benchmark-Results)
+**Benchmarking:** [Benchmarking Guide](Benchmarking-Guide) · [Benchmark Results](Benchmark-Results) · [GUI](GUI)
 
 **Project:** Contributing *(up next)* · Notes *(up next)*
 
